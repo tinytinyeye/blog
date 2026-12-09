@@ -24,26 +24,24 @@ const Definition = forwardRef<HTMLDivElement, { word: string }>(
     ({ word }, ref) => {
         const definition = useDefinition(word);
 
-        return (
-            word && (
-                <Paper
-                    sx={{
-                        p: 1,
-                        mb: 2,
-                        backgroundColor: palette.gray,
-                        color: palette.white,
-                        textAlign: 'center',
-                        position: 'sticky',
-                        top: 0,
-                        zIndex: 1,
-                        width: '100%'
-                    }}
-                    ref={ref}
-                >
-                    {definition}
-                </Paper>
-            )
-        );
+        return word ? (
+            <Paper
+                sx={{
+                    p: 1,
+                    mb: 2,
+                    backgroundColor: palette.gray,
+                    color: palette.white,
+                    textAlign: 'center',
+                    position: 'sticky',
+                    top: 0,
+                    zIndex: 1,
+                    width: '100%',
+                }}
+                ref={ref}
+            >
+                {definition}
+            </Paper>
+        ) : null;
     }
 );
 Definition.displayName = 'Definition';
@@ -62,9 +60,7 @@ const Suggestions: React.FC<{ suggestions: string[]; state: LettersState }> = ({
                 <Grid container spacing={2}>
                     {suggestions.map((suggestion) => (
                         <Grid
-                            item
-                            xs={4}
-                            md={2}
+                            size={{ xs: 4, md: 2 }}
                             key={`suggestion_${suggestion}`}
                         >
                             <Suggestion

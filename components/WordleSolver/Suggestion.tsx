@@ -8,7 +8,6 @@ import {
 import { palette } from './colors';
 import { LettersState } from './hooks';
 
-// @ts-ignores
 const Item = styled(Button)(({ theme }) => ({
     ...theme.typography.body2,
     padding: theme.spacing(1),

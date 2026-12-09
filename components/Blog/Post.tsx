@@ -12,9 +12,7 @@ export const Post = ({ post }) => {
     return (
         <Box component="article" sx={{ mb: '3rem' }}>
             <HeadPost meta={meta} />
-            <Link href={'/blog' + link}>
-                <a>Read more &rarr;</a>
-            </Link>
+            <Link href={'/blog' + link}>Read more &rarr;</Link>
         </Box>
     );
 };
