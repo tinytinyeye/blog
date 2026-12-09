@@ -7,7 +7,7 @@ export const meta = {
   readTime: 2
 }
 
-export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
+<BlogPost meta={meta}>
 
 ## Overview
 
@@ -141,3 +141,5 @@ Given its limited flexibility in testing, it is not recommended to use default c
 ## Conclusion
 
 From flexibility point of view, the best way to export is using named function export as it allows you to mock with `mockImplementation` automatically. If you know an exported member in a module is going to be mocked in other tests, it is better to export that member as a function, even when the return value will likely stay unchaged in actual practice.
+
+</BlogPost>

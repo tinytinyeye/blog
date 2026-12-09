@@ -4,15 +4,9 @@ export const Header = () => (
     <nav>
         <h1>Frankie&apos;s Blog</h1>
         <div>
-            <Link href="/">
-                <a>Blog</a>
-            </Link>
-            <Link href="/">
-                <a>About</a>
-            </Link>
-            <Link href="/app/wordle-solver">
-                <a>Wordle Solver</a>
-            </Link>
+            <Link href="/">Blog</Link>
+            <Link href="/">About</Link>
+            <Link href="/app/wordle-solver">Wordle Solver</Link>
         </div>
         <style jsx>{`
             nav {
@@ -24,11 +18,11 @@ export const Header = () => (
                 align-items: center;
                 font-size: 1rem;
             }
-            nav a {
+            nav :global(a) {
                 margin-right: 1rem;
                 text-decoration: none;
             }
-            nav a:hover {
+            nav :global(a):hover {
                 text-decoration: underline;
             }
         `}</style>

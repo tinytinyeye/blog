@@ -30,7 +30,7 @@ const Letters: React.FC<LettersProps> = ({
     title,
     icon
 }) => {
-    const [_, dispatch] = useContext(LettersContext);
+    const [, dispatch] = useContext(LettersContext);
     const { refs, onChangeHandlers } = useLetters(letters.length, (payload) =>
         dispatch(setLetter(payload))
     );
@@ -78,7 +78,9 @@ const Letters: React.FC<LettersProps> = ({
                                         value={letters[i]}
                                         onChange={onChangeHandlers[i]}
                                         sx={{ mr: 0.5 }}
-                                        ref={(el) => (refs.current[i] = el)}
+                                        ref={(el) => {
+                                            refs.current[i] = el;
+                                        }}
                                         key={`${variant}_letter_${i}`}
                                     />
                                 );

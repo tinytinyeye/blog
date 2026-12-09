@@ -6,7 +6,7 @@ export const LettersContext = createContext<
     [LettersState, React.Dispatch<LettersAction>]
 >([initialState, () => {}]);
 
-export const Store: React.FC = ({ children }) => {
+export const Store: React.FC<React.PropsWithChildren> = ({ children }) => {
     const [state, dispatch] = useReducer(reducer, initialState);
 
     return (

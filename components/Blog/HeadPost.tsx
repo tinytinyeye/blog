@@ -7,7 +7,7 @@ interface HeadPostProps {
 
 export const HeadPost: React.FC<HeadPostProps> = ({ meta, isBlogPost }) => (
     <>
-        <h1 className={isBlogPost ? 'great-title' : null}>{meta.title}</h1>
+        <h1 className={isBlogPost ? 'great-title' : undefined}>{meta.title}</h1>
         <div className="details">
             {isBlogPost ? null : <p>{meta.description}</p>}
             <span>{meta.date}</span>
